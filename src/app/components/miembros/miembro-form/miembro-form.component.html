@@ -1,0 +1,139 @@
+<div class="form-container">
+  <div class="form-card">
+    <h2>{{ isEditMode ? 'Editar Miembro' : 'Nuevo Miembro' }}</h2>
+
+    <form [formGroup]="miembroForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="nombres">Nombres *</label>
+        <input
+          type="text"
+          id="nombres"
+          formControlName="nombres"
+          class="form-control">
+        <div class="error-message" *ngIf="miembroForm.get('nombres')?.errors?.['required'] && miembroForm.get('nombres')?.touched">
+          Los nombres son requeridos
+        </div>
+        <div class="error-message" *ngIf="miembroForm.get('nombres')?.errors?.['minlength'] && miembroForm.get('nombres')?.touched">
+          Los nombres deben tener al menos 3 caracteres
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="apellidos">Apellidos *</label>
+        <input
+          type="text"
+          id="apellidos"
+          formControlName="apellidos"
+          class="form-control">
+        <div class="error-message" *ngIf="miembroForm.get('apellidos')?.errors?.['required'] && miembroForm.get('apellidos')?.touched">
+          Los apellidos son requeridos
+        </div>
+        <div class="error-message" *ngIf="miembroForm.get('apellidos')?.errors?.['minlength'] && miembroForm.get('apellidos')?.touched">
+          Los apellidos deben tener al menos 3 caracteres
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="numero_identidad">Número de Identidad *</label>
+        <input
+          type="text"
+          id="numero_identidad"
+          formControlName="numero_identidad"
+          class="form-control">
+        <div class="error-message" *ngIf="miembroForm.get('numero_identidad')?.errors?.['required'] && miembroForm.get('numero_identidad')?.touched">
+          El número de identidad es requerido
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="sexo">Sexo *</label>
+        <select
+          id="sexo"
+          formControlName="sexo"
+          class="form-control">
+          <option *ngFor="let sexo of sexos" [value]="sexo.value">
+            {{ sexo.label }}
+          </option>
+        </select>
+        <div class="error-message" *ngIf="miembroForm.get('sexo')?.errors?.['required'] && miembroForm.get('sexo')?.touched">
+          El sexo es requerido
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="correo">Correo Electrónico *</label>
+        <input
+          type="email"
+          id="correo"
+          formControlName="correo"
+          class="form-control">
+        <div class="error-message" *ngIf="miembroForm.get('correo')?.errors?.['required'] && miembroForm.get('correo')?.touched">
+          El correo es requerido
+        </div>
+        <div class="error-message" *ngIf="miembroForm.get('correo')?.errors?.['email'] && miembroForm.get('correo')?.touched">
+          Ingrese un correo válido
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="numero_contacto">Número de Contacto *</label>
+        <input
+          type="tel"
+          id="numero_contacto"
+          formControlName="numero_contacto"
+          class="form-control">
+        <div class="error-message" *ngIf="miembroForm.get('numero_contacto')?.errors?.['required'] && miembroForm.get('numero_contacto')?.touched">
+          El número de contacto es requerido
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="rol">Rol *</label>
+        <select
+          id="rol"
+          formControlName="rol"
+          class="form-control">
+          <option *ngFor="let rol of roles" [value]="rol.value">
+            {{ rol.label }}
+          </option>
+        </select>
+        <div class="error-message" *ngIf="miembroForm.get('rol')?.errors?.['required'] && miembroForm.get('rol')?.touched">
+          El rol es requerido
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="proyecto">Proyecto *</label>
+        <select
+          id="proyecto"
+          formControlName="proyecto"
+          class="form-control">
+          <option [ngValue]="0">Seleccione un proyecto</option>
+          <option *ngFor="let proyecto of proyectos" [value]="proyecto.id">
+            {{ proyecto.nombre }}
+          </option>
+        </select>
+        <div class="error-message" *ngIf="miembroForm.get('proyecto')?.errors?.['required'] && miembroForm.get('proyecto')?.touched">
+          El proyecto es requerido
+        </div>
+      </div>
+
+      <div class="error-message" *ngIf="error">
+        {{ error }}
+      </div>
+
+      <div class="success-message" *ngIf="success">
+        {{ success }}
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="cancel()">
+          <i class="fas fa-times"></i> Cancelar
+        </button>
+        <button type="submit" class="btn-primary" [disabled]="loading || !miembroForm.valid">
+          <i class="fas fa-save"></i> {{ loading ? 'Guardando...' : (isEditMode ? 'Actualizar' : 'Crear') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div> 

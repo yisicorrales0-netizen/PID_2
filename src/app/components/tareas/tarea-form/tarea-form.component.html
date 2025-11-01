@@ -1,0 +1,165 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header">
+      <h3>
+        <i class="fas fa-tasks"></i>
+        {{ isEditMode ? 'Editar Tarea' : 'Nueva Tarea' }}
+      </h3>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="tareaForm" (ngSubmit)="onSubmit()">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">
+              <i class="fas fa-heading"></i> Título
+            </label>
+            <input 
+              type="text" 
+              class="form-control" 
+              formControlName="titulo"
+              [ngClass]="{'is-invalid': tareaForm.get('titulo')?.invalid && tareaForm.get('titulo')?.touched}"
+            >
+            <div class="invalid-feedback" *ngIf="tareaForm.get('titulo')?.errors?.['required']">
+              El título es requerido
+            </div>
+            <div class="invalid-feedback" *ngIf="tareaForm.get('titulo')?.errors?.['minlength']">
+              El título debe tener al menos 3 caracteres
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">
+              <i class="fas fa-project-diagram"></i> Proyecto
+            </label>
+            <select 
+              class="form-select" 
+              formControlName="proyecto"
+              [ngClass]="{'is-invalid': tareaForm.get('proyecto')?.invalid && tareaForm.get('proyecto')?.touched}"
+            >
+              <option value="">Seleccione un proyecto</option>
+              <option *ngFor="let proyecto of proyectos" [value]="proyecto.id">
+                {{ proyecto.nombre }}
+              </option>
+            </select>
+            <div class="invalid-feedback" *ngIf="tareaForm.get('proyecto')?.errors?.['required']">
+              El proyecto es requerido
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">
+            <i class="fas fa-align-left"></i> Descripción
+          </label>
+          <textarea 
+            class="form-control" 
+            rows="3" 
+            formControlName="descripcion"
+            [ngClass]="{'is-invalid': tareaForm.get('descripcion')?.invalid && tareaForm.get('descripcion')?.touched}"
+          ></textarea>
+          <div class="invalid-feedback" *ngIf="tareaForm.get('descripcion')?.errors?.['required']">
+            La descripción es requerida
+          </div>
+          <div class="invalid-feedback" *ngIf="tareaForm.get('descripcion')?.errors?.['minlength']">
+            La descripción debe tener al menos 10 caracteres
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">
+              <i class="fas fa-user"></i> Asignado
+            </label>
+            <select 
+              class="form-select" 
+              formControlName="asignado"
+              [ngClass]="{'is-invalid': tareaForm.get('asignado')?.invalid && tareaForm.get('asignado')?.touched}"
+            >
+              <option value="">Seleccione un miembro</option>
+              <option *ngFor="let miembro of miembros" [value]="miembro.id">
+                {{ miembro.nombres }} {{ miembro.apellidos }}
+              </option>
+            </select>
+            <div class="invalid-feedback" *ngIf="tareaForm.get('asignado')?.errors?.['required']">
+              El miembro asignado es requerido
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">
+              <i class="fas fa-flag"></i> Estado
+            </label>
+            <select 
+              class="form-select" 
+              formControlName="estado"
+              [ngClass]="{'is-invalid': tareaForm.get('estado')?.invalid && tareaForm.get('estado')?.touched}"
+            >
+              <option *ngFor="let estado of estados" [value]="estado.value">
+                {{ estado.label }}
+              </option>
+            </select>
+            <div class="invalid-feedback" *ngIf="tareaForm.get('estado')?.errors?.['required']">
+              El estado es requerido
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">
+              <i class="fas fa-exclamation-circle"></i> Prioridad
+            </label>
+            <select 
+              class="form-select" 
+              formControlName="prioridad"
+              [ngClass]="{'is-invalid': tareaForm.get('prioridad')?.invalid && tareaForm.get('prioridad')?.touched}"
+            >
+              <option *ngFor="let prioridad of prioridades" [value]="prioridad.value">
+                {{ prioridad.label }}
+              </option>
+            </select>
+            <div class="invalid-feedback" *ngIf="tareaForm.get('prioridad')?.errors?.['required']">
+              La prioridad es requerida
+            </div>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">
+              <i class="fas fa-calendar-alt"></i> Fecha Inicio
+            </label>
+            <input 
+              type="date" 
+              class="form-control" 
+              formControlName="fechaInicio"
+              [ngClass]="{'is-invalid': tareaForm.get('fechaInicio')?.invalid && tareaForm.get('fechaInicio')?.touched}"
+            >
+            <div class="invalid-feedback" *ngIf="tareaForm.get('fechaInicio')?.errors?.['required']">
+              La fecha de inicio es requerida
+            </div>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">
+              <i class="fas fa-calendar-check"></i> Fecha Fin
+            </label>
+            <input 
+              type="date" 
+              class="form-control" 
+              formControlName="fechaFin"
+            >
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-secondary" (click)="cancel()">
+            <i class="fas fa-times"></i> Cancelar
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="tareaForm.invalid || loading">
+            <i class="fas fa-save"></i>
+            {{ loading ? 'Guardando...' : (isEditMode ? 'Actualizar' : 'Crear') }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div> 

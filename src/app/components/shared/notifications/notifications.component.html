@@ -1,0 +1,12 @@
+<div class="notifications-container">
+  <div *ngFor="let notification of notifications" 
+       class="notification"
+       [ngClass]="'notification-' + notification.type">
+    <div class="notification-content">
+      <span>{{ notification.message }}</span>
+    </div>
+    <button class="close-button" (click)="removeNotification(notification.id)">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+</div> 

@@ -1,0 +1,80 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>
+      <i class="fas fa-tasks"></i> Tareas
+    </h2>
+    <button class="btn btn-primary" (click)="crearTarea()">
+      <i class="fas fa-plus"></i> Nueva Tarea
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="mb-3">
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="fas fa-search"></i>
+          </span>
+          <input 
+            type="text" 
+            class="form-control" 
+            placeholder="Buscar tareas..." 
+            [(ngModel)]="searchTerm"
+            (input)="buscarTareas()"
+          >
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Descripción</th>
+              <th>Proyecto</th>
+              <th>Asignado</th>
+              <th>Estado</th>
+              <th>Prioridad</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let tarea of filteredTareas">
+              <td>{{ tarea.titulo }}</td>
+              <td>{{ tarea.descripcion }}</td>
+              <td>{{ getNombreProyecto(tarea.proyecto) }}</td>
+              <td>{{ getNombreMiembro(tarea.asignado) }}</td>
+              <td>
+                <span class="badge" [ngClass]="getEstadoClass(tarea.estado)">
+                  {{ getEstadoLabel(tarea.estado) }}
+                </span>
+              </td>
+              <td>
+                <span class="badge" [ngClass]="{
+                  'bg-success': tarea.prioridad === 'BAJA',
+                  'bg-warning': tarea.prioridad === 'MEDIA',
+                  'bg-danger': tarea.prioridad === 'ALTA'
+                }">
+                  {{ getPrioridadLabel(tarea.prioridad) }}
+                </span>
+              </td>
+              <td>
+                <div class="btn-group">
+                  <button class="btn btn-sm btn-info" (click)="editarTarea(tarea)">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-sm btn-danger" (click)="eliminarTarea(tarea)">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="filteredTareas.length === 0">
+              <td colspan="7" class="text-center">No hay tareas disponibles</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div> 

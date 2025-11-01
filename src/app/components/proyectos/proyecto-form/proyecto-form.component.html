@@ -1,0 +1,72 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="text-center mb-4">
+            <i class="fas fa-project-diagram"></i> {{ isEditMode ? 'Editar' : 'Nuevo' }} Proyecto
+          </h2>
+
+          <form [formGroup]="proyectoForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-control" formControlName="nombre"
+                     [ngClass]="{'is-invalid': f['nombre'].invalid && f['nombre'].touched}">
+              <div class="invalid-feedback" *ngIf="f['nombre'].invalid && f['nombre'].touched">
+                <div *ngIf="f['nombre'].errors?.['required']">El nombre es requerido</div>
+                <div *ngIf="f['nombre'].errors?.['minlength']">El nombre debe tener al menos 3 caracteres</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Descripción</label>
+              <textarea class="form-control" rows="3" formControlName="descripcion"
+                        [ngClass]="{'is-invalid': f['descripcion'].invalid && f['descripcion'].touched}"></textarea>
+              <div class="invalid-feedback" *ngIf="f['descripcion'].invalid && f['descripcion'].touched">
+                La descripción es requerida
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Objetivos</label>
+              <textarea class="form-control" rows="3" formControlName="objetivos"
+                        [ngClass]="{'is-invalid': f['objetivos'].invalid && f['objetivos'].touched}"></textarea>
+              <div class="invalid-feedback" *ngIf="f['objetivos'].invalid && f['objetivos'].touched">
+                Los objetivos son requeridos
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Fecha de Inicio</label>
+                <input type="date" class="form-control" formControlName="fecha_inicio"
+                       [ngClass]="{'is-invalid': f['fecha_inicio'].invalid && f['fecha_inicio'].touched}">
+                <div class="invalid-feedback" *ngIf="f['fecha_inicio'].invalid && f['fecha_inicio'].touched">
+                  La fecha de inicio es requerida
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Fecha de Fin</label>
+                <input type="date" class="form-control" formControlName="fecha_fin"
+                       [ngClass]="{'is-invalid': f['fecha_fin'].invalid && f['fecha_fin'].touched}">
+                <div class="invalid-feedback" *ngIf="f['fecha_fin'].invalid && f['fecha_fin'].touched">
+                  La fecha de fin es requerida
+                </div>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary" [disabled]="proyectoForm.invalid || loading">
+                <i class="fas fa-save"></i> {{ isEditMode ? 'Actualizar' : 'Guardar' }}
+              </button>
+              <button type="button" class="btn btn-secondary" (click)="cancel()">
+                <i class="fas fa-times"></i> Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 
